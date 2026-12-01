@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<title>BAND NIKIYA MOD. – WhatsApp Ban Tool</title>
+<style>
+    body{
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background:#e5ddd5;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        min-height:100vh;
+        margin:0;
+        padding:0;
+    }
+    .card{
+        background:white;
+        width:350px;
+        padding:25px;
+        border-radius:15px;
+        box-shadow:0 4px 15px rgba(0,0,0,0.2);
+        text-align:center;
+    }
+    .logo{
+        width:60px; height:60px; background:#25d366; border-radius:50%; margin:0 auto 15px;
+        display:flex; justify-content:center; align-items:center; color:white; font-size:30px; font-weight:bold;
+    }
+    h2{color:#075e54; margin:10px 0 20px;}
+    .info{color:#555; font-size:14px; margin-bottom:20px;}
+    .input-group{margin-bottom:15px; text-align:left;}
+    label{display:block; margin-bottom:5px; color:#333; font-weight:600; font-size:14px;}
+    input, select, textarea{
+        width:100%; padding:10px; border:1px solid #ccc; border-radius:8px; box-sizing:border-box; font-size:16px;
+    }
+    textarea{resize:none; height:60px;}
+    .btn{display:inline-block; padding:12px 25px; border:none; border-radius:25px; cursor:pointer; margin:5px; font-size:16px;}
+    .reg{background:#25d366; color:white;}
+    .reg:hover{background:#128c7e;}
+    .tmp{background:#ff9800; color:white;}
+    .tmp:hover{background:#e67e22;}
+    .link{margin-top:15px; display:block; color:#075e54; text-decoration:none;}
+    .link:hover{text-decoration:underline;}
+    .msg{display:none; margin-top:15px; padding:12px; border-radius:8px; font-size:14px;}
+    .success{background:#d4edda; color:#155724; border:1px solid #c3e6cb;}
+    .error{background:#f8d7da; color:#721c24; border:1px solid #f5c6cb;}
+</style>
+</head>
+<body>
+<div class="card">
+    <div class="logo">W</div>
+    <h2>BAND NIKIYA MOD.</h2>
+    <div class="info">Register &amp; Temporarily Ban a WhatsApp user.</div>
+
+    <form id="banForm" onsubmit="handleForm(event)">
+        <div class="input-group">
+            <label for="name">User Name</label>
+            <input type="text" id="name" placeholder="e.g., John Doe" required>
+        </div>
+
+        <div class="input-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="e.g., 771234567" required>
+        </div>
+
+        <div class="input-group">
+            <label for="code">Country Code</label>
+            <select id="code">
+                <option value="+94">🇱🇰 +94 (Sri Lanka)</option>
+                <option value="+1">🇺🇸 +1 (USA)</option>
+                <option value="+44">🇬🇧 +44 (UK)</option>
+                <option value="+91">🇮🇳 +91 (India)</option>
+                <option value="+60">🇲🇾 +60 (Malaysia)</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="reason">Reason</label>
+            <textarea id="reason" placeholder="Spam, Violation, etc." required></textarea>
+        </div>
+
+        <button type="button" class="btn reg" onclick="submitBan('register')">Register Ban</button>
+        <button type="button" class="btn tmp" onclick="submitBan('temp')">Temporary Ban</button>
+    </form>
+
+    <div id="msg" class="msg"></div>
+
+    <a href="https://whatsapp.com/channel/0029VbDEuCwLtOjHCR2gP31e" class="link" target="_blank">
+        Visit My WhatsApp Channel
+    </a>
+</div>
+
+<script>
+    function submitBan(action) {
+        const name = document.getElementById('name').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const code = document.getElementById('code').value;
+        const reason = document.getElementById('reason').value.trim();
+        const msg = document.getElementById('msg');
+
+        if (!name || !phone || !reason) {
+            msg.className = 'msg error';
+            msg.innerHTML = '❌ All fields are required.';
+            msg.style.display = 'block';
+            return;
+        }
+
+        // Show loading
+        msg.className = 'msg';
+        msg.innerHTML = '⏳ Sending request...';
+        msg.style.display = 'block';
+
+        // Simulate network delay
+        setTimeout(() => {
+            const fullNumber = code + phone;
+            msg.className = 'msg success';
+            msg.innerHTML = `<strong>✅ ${action === 'register' ? 'Permanent' : 'Temporary'} Ban Sent!</strong><br><br>
+                <b>User:</b> ${name}<br>
+                <b>Number:</b> ${fullNumber}<br>
+                <b>Reason:</b> ${reason}<br>
+                <small>Status: Pending Review</small>`;
+        }, 1500);
+    }
+
+    // Optional: Submit on Enter key
+    document.getElementById('banForm').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') { e.preventDefault(); }
+    });
+</script>
+</body>
+</html>
